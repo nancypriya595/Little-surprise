@@ -1,70 +1,10 @@
-/* Basic Styles */
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ffd6ef 0%, #ffb3d1 50%, #ff85b3 100%);
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-}
 
-h1, h2 {
-    color: #333;
-}
+/* ==========================================
+   MAHAK'S BIRTHDAY WEBSITE
+   THEME: BLUSH PINK + CHOCOLATE + LAVENDER
+========================================== */
 
-p {
-    color: #666;
-}
-
-/* Section Styles */
-.birthday-message {
-    text-align: center;
-    padding: 20px;
-}
-
-.cake {
-    font-size: 3em;
-    margin: 20px 0;
-}
-
-button {
-    background-color: #ff6b6b;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 1em;
-    cursor: pointer;
-}
-
-.memories {
-    padding: 50px 20px;
-    text-align: center;
-    background: #ffe4ef;
-}
-
-.memory-card {
-    background: white;
-    border-radius: 15px;
-    padding: 20px;
-    margin: 30px auto;
-    max-width: 350px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.memory-card img {
-    width: 100%;
-    border-radius: 10px;
-}                             
-
-button:hover {
-    background-color: #ff5252;
-}
-
-.buttom-text {
-    font-size: 0.9em;
-    color: #999;
-}
-
-/* Basic Responsive settings */
+/* 1. GENERAL SETTINGS */
 
 * {
     margin: 0;
@@ -77,126 +17,637 @@ html {
 }
 
 body {
-    width: 100%;
-    min-height: 100vh;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #49313c;
     overflow-x: hidden;
-    font-family: 'Arial', sans-serif;
 }
 
-/* images */
+/* ==========================================
+   PAGE 1: BIRTHDAY WISHES
+   BLUSH PINK BACKGROUND
+========================================== */
 
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* Main Headings */
-
-h1 {
-    font-size: clamp(26px, 4vw, 42px);
-}
-
-/* Birthday section */
-
-.memories {
+#birthdayPage {
+    min-height: 100vh;
     width: 100%;
-    padding: 50px 20px;
+    padding: 35px 20px;
     text-align: center;
+
+    background:
+        radial-gradient(circle at 15% 20%,
+        #fff0f5 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%,
+        #eeb3cb 0%, transparent 40%),
+        linear-gradient(135deg,
+        #fbe4ee, #f4c8dc, #f8dce8);
+
+    position: relative;
 }
 
-/* Memory section */
+/* Main birthday heading */
 
-.memories {
-    width: 100%;
-    padding: 50px 20px;
-    text-align: center;
+#birthdayPage > h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    color: #793d59;
+    margin-bottom: 10px;
+    font-weight: 800;
+    text-shadow: 2px 3px 5px #ffffff80;
 }
 
-/* Memory Cards */
-
-.memory-container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 30px auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: 25px;
+#birthdayPage > p {
+    font-size: 18px;
+    color: #876175;
+    margin-bottom: 25px;
 }
 
-.memory-card {
-    width: 100%;
-    max-width: 100%;
-    padding: 15px;
-    border-radius: 15px;
-    background: white;
+/* Birthday message card */
 
+.birthday-message {
+    max-width: 950px;
+    margin: 35px auto 0;
+    padding: 35px 25px;
+    border-radius: 25px;
+
+    background: #ffffff65;
+    border: 1px solid #ffffffa8;
+
+    box-shadow: 0 12px 35px #a64e7320;
+    backdrop-filter: blur(8px);
 }
 
-.memory-card img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    border-radius: 12px;
+.birthday-message h2 {
+    font-size: 32px;
+    color: #793d59;
+    margin-bottom: 15px;
 }
 
-/* Button */
+.birthday-message p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #755469;
+    margin-bottom: 12px;
+}
 
-button,
-.celebrate-btn {
-    max-width: 100%;
-    padding: 12px 24px;
-    font-size: 16px;
+/* Let's celebrate button */
+
+#celebrateButton {
+    margin-top: 25px;
+    padding: 16px 38px;
+    border: none;
+    border-radius: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #b83e68,
+        #e77c9f
+    );
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+
     cursor: pointer;
+
+    box-shadow: 0 8px 20px #a73d6850;
+
+    transition: all .3s ease;
 }
 
-/* mobile responsiveness */
+#celebrateButton:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 25px #a73d6870;
+}
 
-@media screen and (max-width: 600px) {
-    
-    body {
-        font-size: 15px;
+.bottom-text {
+    color: #98647d !important;
+    margin-top: 15px;
+    font-size: 16px !important;
+}
+
+/* ==========================================
+   PAGE 2: CHOCOLATE CAKE
+   DARK CHOCOLATE + ROSE GOLD
+========================================== */
+
+.cake-page {
+    min-height: 650px;
+    width: 100%;
+    padding: 45px 15px 35px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 50% 40%,
+        #704038, transparent 45%),
+        linear-gradient(
+        135deg,
+        #241315,
+        #472322,
+        #291517
+    );
+
+    color: #ffe4c3;
+}
+
+.cake-page h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #f4c78e;
+    margin-bottom: 12px;
+}
+
+.cake-page > p {
+    color: #f2d4c5;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* Cake stage */
+
+.mahak-cake-section {
+    text-align: center;
+    padding: 15px 10px;
+}
+
+.mahak-cake-stage {
+    width: 320px;
+    height: 300px;
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+    perspective: 900px;
+}
+
+.mahak-cake {
+    position: absolute;
+    width: 280px;
+    height: 260px;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    animation: mahakFloat 3s ease-in-out infinite;
+}
+
+@keyframes mahakFloat {
+    0%, 100% {
+        margin-top: 0;
     }
 
-    h1 {
-        font-size: 27px;
+    50% {
+        margin-top: -8px;
+    }
+}
+
+/* Chocolate cake body */
+
+.mahak-body {
+    position: absolute;
+    width: 230px;
+    height: 125px;
+    left: 25px;
+    top: 105px;
+
+    border-radius: 12px 12px 30px 30px;
+
+    background: linear-gradient(
+        90deg,
+        #32120c,
+        #85402a,
+        #572315,
+        #35130d
+    );
+
+    box-shadow:
+        inset 8px 0 12px #a15a39,
+        inset -10px 0 15px #210b07,
+        0 15px 15px #00000060;
+
+    z-index: 2;
+}
+
+/* Chocolate topping */
+
+.mahak-top {
+    position: absolute;
+    top: 78px;
+    left: 25px;
+
+    width: 230px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        #a35b37,
+        #54200f 80%
+    );
+
+    border: 4px solid #35130d;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    font-size: 25px;
+    z-index: 5;
+}
+
+/* Chocolate dripping */
+
+.mahak-drips {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 48px;
+
+    background:
+        radial-gradient(ellipse 13px 35px at 15% 0%,
+        #3d160e 98%, transparent),
+        radial-gradient(ellipse 12px 28px at 38% 0%,
+        #42170f 98%, transparent),
+        radial-gradient(ellipse 14px 38px at 68% 0%,
+        #35120b 98%, transparent),
+        radial-gradient(ellipse 12px 25px at 90% 0%,
+        #45190f 98%, transparent);
+
+    z-index: 4;
+}
+
+/* Cake writing */
+
+.mahak-writing {
+    position: absolute;
+    top: 43px;
+    width: 100%;
+
+    color: #ffe0c0;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    font-weight: bold;
+    line-height: 1.4;
+
+    text-shadow: 1px 2px 3px #1e0805;
+    z-index: 6;
+}
+
+/* Golden 21 candles */
+
+.mahak-candles {
+    position: absolute;
+    top: 12px;
+    left: 105px;
+
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.mahak-number {
+    position: relative;
+
+    font-family: Georgia, serif;
+    font-size: 65px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        135deg,
+        #fff3a1,
+        #e6a52a,
+        #fff4b5,
+        #bd771b
+    );
+
+    color: #e9ae39;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(2px 3px 2px #613416);
+}
+
+/* Candle flames */
+
+.mahak-flame {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+
+    width: 14px;
+    height: 22px;
+
+    background: linear-gradient(
+        #fffbc3,
+        #ffbd36,
+        #ff5b20
+    );
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: translateX(-50%) rotate(45deg);
+
+    box-shadow: 0 0 15px #ffbd36;
+
+    animation: mahakFlicker .5s infinite alternate;
+}
+
+@keyframes mahakFlicker {
+    to {
+        transform: translateX(-50%) rotate(50deg) scale(1.2);
+    }
+}
+
+/* Smoke after blowing */
+
+.mahak-smoke {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mahak-smoke.show {
+    animation: mahakSmoke 1.5s ease-out forwards;
+}
+
+@keyframes mahakSmoke {
+    from {
+        opacity: .7;
+        transform: translate(-50%, 0) scale(.5);
+        box-shadow: 0 0 5px #aaa;
     }
 
-    h2 {
-        font-size: 22px;
+    to {
+        opacity: 0;
+        transform: translate(-50%, -40px) scale(3);
+        box-shadow: 0 0 12px #aaa;
     }
+}
 
-    p {
-        font-size: 15px;
-        line-height: 1.6;
+/* Cake plate */
+
+.mahak-plate {
+    position: absolute;
+    top: 222px;
+    left: 10px;
+
+    width: 260px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        #fff,
+        #d9b9c2
+    );
+
+    box-shadow: 0 8px 12px #00000050;
+    z-index: 1;
+}
+
+/* Cake slice */
+
+.mahak-slice {
+    position: absolute;
+
+    width: 75px;
+    height: 100px;
+
+    top: 119px;
+    left: 175px;
+
+    z-index: 8;
+    opacity: 0;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #5c2415 0px,
+        #5c2415 22px,
+        #d69a72 23px,
+        #d69a72 30px
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 20%,
+        100% 100%,
+        0 80%
+    );
+
+    border: 2px solid #32130d;
+
+    transition: all 1s ease;
+}
+
+.mahak-slice.cut {
+    opacity: 1;
+    transform: translate(85px, 45px) rotate(12deg);
+}
+
+/* Cake buttons */
+
+.mahak-cake-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px auto;
+}
+
+.mahak-cake-buttons button {
+    border: 1px solid #f1c58b;
+    border-radius: 35px;
+
+    padding: 15px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #c77a56,
+        #a7474e
+    );
+
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 18px #00000050;
+
+    transition: all .3s ease;
+}
+
+.mahak-cake-buttons button:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(
+        135deg,
+        #df9a68,
+        #c55b75
+    );
+}
+
+.mahak-cake-buttons button:disabled {
+    opacity: .65;
+    cursor: default;
+    transform: none;
+}
+
+#mahakCakeMessage {
+    color: #ffd5e2;
+    font-weight: bold;
+    font-size: 18px;
+    min-height: 30px;
+    margin-top: 15px;
+}
+
+/* ==========================================
+   PAGE 3: BEAUTIFUL MEMORIES
+   LAVENDER + SOFT WHITE
+========================================== */
+
+#memoriesPage {
+    min-height: 100vh;
+    width: 100%;
+    padding: 55px 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 10% 10%,
+        #ffffff, transparent 35%),
+        linear-gradient(
+        135deg,
+        #f0eafa,
+        #e5d9f2,
+        #f9e5ee
+    );
+
+    color: #574365;
+}
+
+/* Memories heading */
+
+#memoriesPage h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    color: #694b7b;
+    margin-bottom: 12px;
+}
+
+#memoriesPage > p {
+    color: #826e91;
+    font-size: 17px;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+/* Individual memory cards */
+
+#memoriesPage .memory-card {
+    display: inline-block;
+    vertical-align: top;
+
+    width: min(42%, 500px);
+
+    margin: 15px 2%;
+    padding: 12px;
+
+    background: #ffffff;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px #71568b20;
+
+    transition: all .35s ease;
+}
+
+#memoriesPage .memory-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 35px #71568b35;
+}
+
+#memoriesPage .memory-card img {
+    display: block;
+
+    width: 100%;
+    height: 300px;
+
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+#memoriesPage .memory-card p {
+    color: #775b88;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 15px 5px 5px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    #birthdayPage {
+        padding: 30px 12px;
     }
 
     .birthday-message {
-        padding: 35px 15px;
+        padding: 25px 15px;
+        margin-top: 25px;
     }
 
-    .memories {
-        padding: 35px 15px;
+    .birthday-message h2 {
+        font-size: 26px;
     }
 
-    .memory-container {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 0 5px;
-    }
-
-    .memory-card {
-        width: 100%;
-        padding: 12px;
-    }
-
-    .memory-card img {
-        height: 220px;
-    }
-
-    button,
-    .celebrate-btn {
+    .birthday-message p {
         font-size: 16px;
-        padding: 12px 20px;
-    } 
+    }
+
+    #celebrateButton {
+        font-size: 16px;
+        padding: 14px 30px;
+    }
+
+    .cake-page {
+        padding: 35px 8px;
+    }
+
+    .mahak-cake-stage {
+        transform: scale(.9);
+        transform-origin: top center;
+        margin-bottom: -25px;
+    }
+
+    .mahak-cake-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .mahak-cake-buttons button {
+        width: 230px;
+    }
+
+    #memoriesPage {
+        padding: 40px 12px;
+    }
+
+    #memoriesPage .memory-card {
+        display: block;
+        width: 100%;
+        max-width: 480px;
+        margin: 20px auto;
+    }
+
+    #memoriesPage .memory-card img {
+        height: 240px;
+    }
+
 }

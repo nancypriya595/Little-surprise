@@ -7,23 +7,82 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Happy Birthday Mahak ❤️</h1>
-    <p>Wishing you a day filled with joy and laughter.</p>
+    <section id="birthdayPage">
+        <h1>Happy Birthday Mahak ❤️</h1>
+        <p>Wishing you a day filled with joy and laughter.</p>
+    </section>
+    
 
-    <section class="birthday-message">
+    <section class="birthday-message" id="birthdayPage">
+
         <h2>Dear Mahak,</h2>
         <p>On your special day, I want to express how grateful I am to have you in my life. Your kindness, warmth, and positivity make every moment brighter. May this year bring you endless happiness and success.</p>
         <p>Happy Birthday </p>
-        <div class="cake">🎂</div>
+        
 
-        <button onclick="showMessage()">let's celebrate
+        <button id="celebrateButton">let's celebrate
 
         </button>
 
         <p class="buttom-text">Made with lots of love ♡ </p>
     </section>
 
-    <section class="memories" id="memories">
+    <section id="cakePage" class="cake-page" style="display: none;">
+        <h2>It's Cake Time, Mahak</h2>
+        <p>Make a wish before you celebrate</p>
+
+        <div class="mahak-cake-section">
+            <div class="mahak-cake-stage">
+                <div class="mahak-cake">
+                    <div class="mahak-candle"></div>
+
+                    <span class="mahak-number">2
+                        <i class="mahak-flame"></i>
+                        <i class="mahak-smoke"></i>
+                    </span>
+
+                    <span class="mahak-number">1
+                        <i class="mahak-flame"></i>
+                        <i class="mahak-smoke"></i>
+                    </span>
+                </div>
+
+                <div class="mahak-top">
+                    <span>🍓</span>
+                    <span>🍫</span>
+                    <span>🍓</span>
+                    <span>🌸</span>
+                    <span>🍓</span>
+                </div>
+
+                <div class="mahak-body">
+                    <div class="mahak-drips"></div>
+
+                    <div class="mahak-writing">Happy Birthday<br>Mahak</div>
+
+                    </div>
+
+                    <div class="mahak-slice">
+                        <div class="mahak-slice-top">🍓</div>
+                    </div>
+
+                    <div class="mahak-plate"></div>
+            </div>
+        </div>
+
+        <div class="mahak-cake-buttons">
+            <button id="mahakBlow">🕯️Blow Candles</button>
+            <button id="mahakCut">🔪Cut the Cake</button>
+        </div>
+
+        <p id="mahakCakeMessage">
+            Make a wish Mahak❤️
+        </p>
+
+    </section>
+
+
+    <section class="memories" id="memoriesPage" style="display: none;">
         
         <h1>Our Beautiful Memories ❤️</h1>
 
@@ -34,7 +93,23 @@
         <div class="memory-card">
             <img src="moviedate.jpeg" alt="Movie Date">
             <p>Movie Date</p>
-            </div>
+        </div>
+
+        <div class="memory-card">
+            <img src="coffeedate.jpeg" alt="Coffee Date">
+            <p>Coffee Date</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="meet.jpeg" alt="Meeting">
+            <p>Meeting</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="nightout.jpeg" alt="Night Out">
+            <p>Night Out</p>
+        </div>
+
     </section>
             
     <script src="script.js"></script>
