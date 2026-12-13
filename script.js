@@ -7,6 +7,14 @@ const cutButton = document.getElementById("mahakCut");
 const cakeMessage = document.getElementById("mahakCakeMessage");
 
 celebrateButton.addEventListener("click", function() {
+    const song = document.getElementById("welcomeSong");
+
+    song.currentTime = 0;
+
+    song.play().catch(error => {
+        console.log("Audio playback failed:", error);
+    });
+
     birthdayPage.style.display = "none";
     cakePage.style.display = "block";
 memoriesPage.style.display = "block";
@@ -34,7 +42,27 @@ blowButton.addEventListener("click", function() {
     cakeMessage.innerText = "May all your dreams come true, Mahak❣️";
 
     createCelebrationMessage(25);
+
 });
+
+const surpriseButton =
+    document.getElementById("surpriseButton");
+
+const secretMessage =
+    document.getElementById("secretMessage");
+
+surpriseButton.addEventListener("click", function() {
+
+    secretMessage.classList.toggle("show");
+
+    if (secretMessage.classList.contains("show")) {
+        surpriseButton.innerText = "💗 A message just for you!";
+    } else {
+        surpriseButton.innerText = "🎁 Open Your Little Surprise";
+    }
+
+});
+
 
 cutButton.addEventListener("click", function() {
     const cakeSlice = document.querySelector(".mahak-slice");
@@ -104,5 +132,36 @@ function createCelebration(amount) {
     }
 
 }
+
+// 3D GIFT BOX INTERACTION
+
+const giftBox = document.getElementById("giftBox");
+const giftMessage = document.getElementById("giftMessage");
+const giftInstruction = document.getElementById("giftInstruction");
+
+function openBirthdayGift() {
+
+    if (giftBox.classList.contains("open")) {
+        return;
+    }
+
+    giftBox.classList.add("open");
+
+    giftMessage.classList.add("show");
+
+    giftInstruction.innerText =
+        "Your little surprise is open! 💗";
+
+}
+
+giftBox.addEventListener("click", openBirthdayGift);
+
+giftBox.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openBirthdayGift();
+    }
+});
+
 
 

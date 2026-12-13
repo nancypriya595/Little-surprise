@@ -18,7 +18,7 @@ html {
 
 body {
     font-family: 'Poppins', 'Segoe UI', sans-serif;
-    color: #49313c;
+    color: #8f124b;
     overflow-x: hidden;
 }
 
@@ -35,7 +35,7 @@ body {
 
     background:
         radial-gradient(circle at 15% 20%,
-        #fff0f5 0%, transparent 35%),
+        #fff0f5 0%, transparent 55%),
         radial-gradient(circle at 85% 80%,
         #eeb3cb 0%, transparent 40%),
         linear-gradient(135deg,
@@ -48,7 +48,7 @@ body {
 
 #birthdayPage > h1 {
     font-size: clamp(32px, 5vw, 55px);
-    color: #793d59;
+    color: #b90659;
     margin-bottom: 10px;
     font-weight: 800;
     text-shadow: 2px 3px 5px #ffffff80;
@@ -56,7 +56,7 @@ body {
 
 #birthdayPage > p {
     font-size: 18px;
-    color: #876175;
+    color: #781b4c;
     margin-bottom: 25px;
 }
 
@@ -68,7 +68,7 @@ body {
     padding: 35px 25px;
     border-radius: 25px;
 
-    background: #ffffff65;
+    background: #87131365;
     border: 1px solid #ffffffa8;
 
     box-shadow: 0 12px 35px #a64e7320;
@@ -98,7 +98,7 @@ body {
 
     background: linear-gradient(
         135deg,
-        #b83e68,
+        #571028,
         #e77c9f
     );
 
@@ -650,4 +650,835 @@ body {
         height: 240px;
     }
 
+}
+
+
+
+/* BALLOON BACKGROUND - ONLY FIRST TWO PAGES */
+
+#birthdayPage,
+#cakePage {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Balloon container */
+.balloon-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep page content above balloons */
+#birthdayPage > *:not(.balloon-container),
+#cakePage > *:not(.balloon-container) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Balloon shape */
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 38px;
+    height: 50px;
+    border-radius: 50% 50% 45% 45%;
+    animation: floatingBalloons 13s linear infinite;
+    opacity: 0.8;
+}
+
+/* Balloon strings */
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 38px;
+    background: rgba(255,255,255,0.7);
+    left: 50%;
+    top: 49px;
+}
+
+/* Contrasting colours */
+.balloon.pink {
+    background: #ff4f91;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.balloon.purple {
+    background: #9b59ff;
+    left: 18%;
+    animation-delay: 4s;
+}
+
+.balloon.gold {
+    background: #ffd166;
+    left: 32%;
+    animation-delay: 2s;
+}
+
+.balloon.red {
+    background: #ff4757;
+    left: 48%;
+    animation-delay: 6s;
+}
+
+.balloon.blue {
+    background: #42c6ff;
+    left: 65%;
+    animation-delay: 1s;
+}
+
+.balloon.lavender {
+    background: #d89bff;
+    left: 78%;
+    animation-delay: 5s;
+}
+
+.balloon:nth-child(7) {
+    left: 88%;
+    animation-delay: 3s;
+}
+
+.balloon:nth-child(8) {
+    left: 95%;
+    animation-delay: 7s;
+}
+
+@keyframes floatingBalloons {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translateY(-60vh) rotate(10deg);
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+
+.surprise-section {
+    text-align: center;
+    margin: 30px auto;
+    position: relative;
+    z-index: 5;
+}
+
+#surpriseButton {
+    background: linear-gradient(135deg, #ff5b9b, #c65be8);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #e58ab5;
+    animation: glowButton 2s infinite alternate;
+}
+
+@keyframes glowButton {
+    from {
+        box-shadow: 0 0 8px #ff7eb3;
+    }
+    to {
+        box-shadow: 0 0 25px #d76bff;
+    }
+}
+
+.secret-message {
+    display: none;
+    background: rgba(255,255,255,0.85);
+    padding: 22px;
+    margin: 20px auto;
+    border-radius: 20px;
+    max-width: 350px;
+    color: #a33c72;
+    animation: revealMessage 0.8s ease;
+}
+
+.secret-message.show {
+    display: block;
+}
+
+@keyframes revealMessage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 3D BIRTHDAY BACKGROUND ===== */
+
+#birthdayPage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 20% 20%,
+        #ffd0e6, transparent 40%),
+        radial-gradient(circle at 80% 70%,
+        #d8b5ff, transparent 45%),
+        linear-gradient(135deg,
+        #f8b9d5, #e8b8f5, #ffd6e8);
+}
+
+/* 3D background layer */
+
+.threeD-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    perspective: 1000px;
+}
+
+/* Glossy 3D spheres */
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+
+    box-shadow:
+        inset -12px -15px 25px rgba(80,0,70,0.2),
+        inset 8px 8px 18px rgba(255,255,255,0.8),
+        0 15px 35px rgba(120,30,100,0.2);
+
+    animation: orbFloat 8s ease-in-out infinite;
+}
+
+/* Sphere colours and sizes */
+
+.orb1 {
+    width: 110px;
+    height: 110px;
+    top: 12%;
+    left: 8%;
+    background: radial-gradient(circle at 30% 25%,
+    #fff0f7, #ff4f9a, #a80062);
+}
+
+.orb2 {
+    width: 75px;
+    height: 75px;
+    top: 55%;
+    left: 80%;
+    background: radial-gradient(circle at 30% 25%,
+    #ffffff, #bd75ff, #6724b5);
+    animation-delay: 2s;
+}
+
+.orb3 {
+    width: 55px;
+    height: 55px;
+    top: 75%;
+    left: 15%;
+    background: radial-gradient(circle at 30% 25%,
+    #fff9d5, #ffd166, #d68a00);
+    animation-delay: 1s;
+}
+
+.orb4 {
+    width: 90px;
+    height: 90px;
+    top: 18%;
+    right: 12%;
+    background: radial-gradient(circle at 30% 25%,
+    #ffffff, #a5e8ff, #358bd8);
+    animation-delay: 3s;
+}
+
+.orb5 {
+    width: 45px;
+    height: 45px;
+    top: 65%;
+    left: 45%;
+    background: radial-gradient(circle at 30% 25%,
+    #fff, #ff9dc8, #e60073);
+    animation-delay: 4s;
+}
+
+.orb6 {
+    width: 65px;
+    height: 65px;
+    top: 85%;
+    right: 20%;
+    background: radial-gradient(circle at 30% 25%,
+    #fff, #c9a0ff, #7841b8);
+    animation-delay: 2.5s;
+}
+
+/* Floating movement */
+
+@keyframes orbFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(20px, -35px, 60px)
+        rotate(25deg);
+    }
+}
+
+/* Floating hearts */
+
+.floating-heart {
+    position: absolute;
+    top: 80%;
+    left: 25%;
+    font-size: 30px;
+    animation: heartFloat 9s linear infinite;
+}
+
+.heart2 {
+    left: 65%;
+    top: 90%;
+    animation-delay: 3s;
+}
+
+.heart3 {
+    left: 45%;
+    top: 75%;
+    animation-delay: 5s;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .orb1 {
+        width: 65px;
+        height: 65px;
+    }
+
+    .orb2 {
+        width: 50px;
+        height: 50px;
+    }
+
+    .orb4 {
+        width: 55px;
+        height: 55px;
+    }
+
+    .orb5 {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+#birthdayPage > *:not(.threeD-background) {
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   3D ROTATING BIRTHDAY GIFT
+================================= */
+
+.gift-section {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    margin: 35px auto;
+    padding: 20px 10px;
+}
+
+.gift-heading {
+    color: #8d285c;
+    font-size: 21px;
+    font-weight: bold;
+    text-shadow: 0 2px 10px #ffffff;
+}
+
+/* 3D Scene */
+
+.gift-scene {
+    width: 200px;
+    height: 190px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 900px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gift {
+    position: relative;
+    width: 140px;
+    height: 125px;
+    transform-style: preserve-3d;
+    animation: rotateGift 7s ease-in-out infinite;
+    transition: transform 0.7s ease;
+}
+
+/* Rotating effect */
+
+@keyframes rotateGift {
+    0%, 100% {
+        transform: rotateY(-15deg) rotateX(8deg);
+    }
+
+    50% {
+        transform: rotateY(345deg) rotateX(-5deg);
+    }
+}
+
+/* Gift Body */
+
+.gift-base {
+    position: absolute;
+    width: 140px;
+    height: 90px;
+    bottom: 0;
+    left: 0;
+
+    background: linear-gradient(
+        135deg,
+        #ff8ab9,
+        #ec2784,
+        #a90061
+    );
+
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 5px 5px 12px 12px;
+
+    box-shadow:
+        inset 0 5px 15px rgba(255,255,255,0.5),
+        inset -10px -8px 20px rgba(90,0,50,0.25),
+        0 15px 25px rgba(120,0,80,0.25);
+}
+
+/* Vertical ribbon */
+
+.gift-ribbon {
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        #ffe7a0,
+        #ffcc45,
+        #fff2b5
+    );
+    box-shadow: 0 0 12px #ffe6a0;
+}
+
+/* Gift Lid */
+
+.gift-lid {
+    position: absolute;
+    width: 150px;
+    height: 30px;
+    left: -5px;
+    top: 5px;
+    z-index: 3;
+
+    background: linear-gradient(
+        135deg,
+        #ffb3d0,
+        #ff4f9a,
+        #c90065
+    );
+
+    border: 2px solid #ffe3f0;
+    border-radius: 7px;
+
+    box-shadow:
+        inset 0 5px 12px rgba(255,255,255,0.6),
+        0 5px 12px rgba(100,0,60,0.3);
+
+    transform-origin: center bottom;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+
+/* Lid Ribbon */
+
+.lid-ribbon {
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        #ffe7a0,
+        #ffcc45,
+        #fff2b5
+    );
+}
+
+/* Golden Bow */
+
+.bow {
+    position: absolute;
+    left: 50%;
+    top: -27px;
+    width: 60px;
+    height: 30px;
+    transform: translateX(-50%);
+}
+
+.bow span {
+    position: absolute;
+    width: 29px;
+    height: 24px;
+    border: 3px solid #fff0a6;
+    background: linear-gradient(
+        135deg,
+        #ffdf76,
+        #f5a900
+    );
+    border-radius: 50% 50% 10% 50%;
+    box-shadow: 0 0 12px #ffe6a0;
+}
+
+.bow span:first-child {
+    left: 0;
+    transform: rotate(35deg);
+}
+
+.bow span:last-child {
+    right: 0;
+    transform: rotate(55deg) scaleX(-1);
+}
+
+/* Open Gift Animation */
+
+.gift-scene.open .gift {
+    animation-play-state: paused;
+    transform: rotateY(0deg) rotateX(0deg);
+}
+
+.gift-scene.open .gift-lid {
+    transform: rotateX(-125deg) translateY(-10px);
+}
+
+/* Instruction */
+
+.gift-instruction {
+    color: #90285d;
+    font-size: 15px;
+    font-weight: bold;
+    animation: instructionGlow 2s infinite alternate;
+}
+
+@keyframes instructionGlow {
+    from {
+        text-shadow: 0 0 3px white;
+    }
+
+    to {
+        text-shadow: 0 0 12px #ff43a0;
+    }
+}
+
+/* Hidden Birthday Message */
+
+.gift-message {
+    display: none;
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f7,
+        #f4dfff
+    );
+
+    border: 2px solid white;
+    border-radius: 20px;
+
+    color: #9d2869;
+    box-shadow: 0 10px 30px rgba(160,50,120,0.2);
+}
+
+.gift-message.show {
+    display: block;
+    animation: messageReveal 0.9s ease forwards;
+}
+
+.gift-message h2 {
+    font-size: 21px;
+}
+
+.gift-message p {
+    line-height: 1.7;
+}
+
+@keyframes messageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .gift-heading {
+        font-size: 18px;
+    }
+
+    .gift-scene {
+        transform: scale(0.9);
+        margin: 10px auto;
+    }
+
+    .gift-message {
+        margin: 15px;
+    }
+}
+
+
+/* ==================================
+   FRIENDSHIP QUIZ PAGE
+================================== */
+
+#quizPage {
+    min-height: 100vh;
+    padding: 35px 15px;
+    background:
+        radial-gradient(circle at top left,
+        #fff0f7, transparent 40%),
+        linear-gradient(135deg,
+        #fbd0e5, #e7c5fa, #ffc5df);
+    color: #792957;
+    text-align: center;
+}
+
+.quiz-container {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px 10px;
+}
+
+.quiz-container h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    color: #a02d70;
+    text-shadow: 0 3px 10px #ffffff;
+}
+
+.quiz-subtitle {
+    font-size: 16px;
+    color: #85436d;
+}
+
+.quiz-hearts {
+    font-size: 27px;
+    margin: 20px;
+}
+
+/* Progress Bar */
+
+.quiz-progress {
+    width: 100%;
+    height: 12px;
+    background: #ffffffa8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#quizProgress {
+    width: 10%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, #ff3e96, #a63cdb
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#questionNumber {
+    font-weight: bold;
+    color: #92346d;
+}
+
+/* Quiz Card */
+
+.quiz-card {
+    background: rgba(255,255,255,0.75);
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 25px 18px;
+    box-shadow: 0 12px 30px #a94c8525;
+    margin: 20px auto;
+}
+
+.quiz-card h2 {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #81265c;
+}
+
+/* Answer Options */
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.quiz-option {
+    background: linear-gradient(
+        135deg, #ffeff7, #f2dcff
+    );
+    color: #862c68;
+    border: 2px solid #f6b6d9;
+    border-radius: 15px;
+    padding: 15px 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quiz-option:hover:not(:disabled) {
+    transform: translateY(-4px);
+    background: #f8c2e0;
+    box-shadow: 0 5px 15px #d66ba455;
+}
+
+.quiz-option:disabled {
+    cursor: default;
+}
+
+.quiz-option.correct {
+    background: #c5f5d5;
+    border-color: #4caf78;
+    color: #17643b;
+}
+
+.quiz-option.wrong {
+    background: #ffd4dc;
+    border-color: #e77a91;
+    color: #9d2444;
+}
+
+/* Feedback */
+
+#quizFeedback {
+    min-height: 25px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #a12f70;
+}
+
+.quiz-score {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Buttons */
+
+.quiz-next,
+.next-page-area button {
+    background: linear-gradient(
+        135deg, #ff3994, #a82be1
+    );
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px #bb45ad55;
+    transition: 0.3s;
+}
+
+.quiz-next:hover,
+.next-page-area button:hover {
+    transform: scale(1.05);
+}
+
+.next-page-area {
+    text-align: center;
+    padding: 45px 15px;
+    color: #8e2865;
+}
+
+#quizResult {
+    background: #ffffffc9;
+    padding: 25px;
+    border-radius: 25px;
+    margin-top: 25px;
+    border: 2px solid white;
+    animation: quizReveal 0.8s ease;
+}
+
+@keyframes quizReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 480px) {
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-card {
+        padding: 20px 12px;
+    }
+
+    .quiz-card h2 {
+        font-size: 18px;
+    }
 }
